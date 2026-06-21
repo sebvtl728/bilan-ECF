@@ -914,65 +914,71 @@ ${notesFormateur}`,
   const currentTitle = titles[currentCp] || { h1: "", h2: "" };
 
   return (
-    <div className="bilan-wrapper">
-      <img src={LOGO_URL} alt="Logo watermark" className="logo-bg" />
-      <div className="bilan-container">
-        <div className="header">
-          <div className="controls controls-select">
-            <label htmlFor="cpSelect">
-              <strong>Choisir le CP :</strong>
-            </label>
-            <select
-              id="cpSelect"
-              value={currentCp}
-              onChange={(event) => setCurrentCp(event.target.value)}
-            >
-              {Object.keys(allDefaults).map((cp) => (
-                <option key={cp} value={cp}>
-                  {cp}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <h1>{currentTitle.h1}</h1>
-            <h2>{currentTitle.h2}</h2>
-          </div>
+    <div className="app-shell">
+      <header className="app-topbar">
+        <div className="topbar-left">
+          <img src={LOGO_URL} alt="Arinfo" className="topbar-logo" />
+          <div className="topbar-divider" />
+          <select
+            id="cpSelect"
+            className="cp-select"
+            value={currentCp}
+            onChange={(event) => setCurrentCp(event.target.value)}
+          >
+            {Object.keys(allDefaults).map((cp) => (
+              <option key={cp} value={cp}>{cp}</option>
+            ))}
+          </select>
         </div>
 
-        <div className="controls identity">
+        <div className="topbar-center">
+          <span className="topbar-title">{currentTitle.h1}</span>
+          <span className="topbar-subtitle">{currentTitle.h2}</span>
+        </div>
+
+        <div className="topbar-right">
           <input
-            id="prenom"
+            className="topbar-input"
             placeholder="Prénom"
             value={firstName}
             onChange={(event) => setFirstName(event.target.value)}
           />
           <input
-            id="nom"
+            className="topbar-input"
             placeholder="Nom"
             value={lastName}
             onChange={(event) => setLastName(event.target.value)}
           />
+          <div className="topbar-actions">
+            <button
+              type="button"
+              className="btn-topbar-secondary"
+              onClick={handleGenerateObservation}
+            >
+              📝 Générer
+            </button>
+            <button
+              type="button"
+              className="btn-topbar-primary"
+              onClick={generateAISummaryOpenAI}
+              disabled={isAiLoading}
+            >
+              ✨ Résumer avec l'IA
+            </button>
+            {anySelected && (
+              <button
+                type="button"
+                className="btn-topbar-success"
+                onClick={downloadPDF}
+              >
+                📄 PDF
+              </button>
+            )}
+          </div>
         </div>
+      </header>
 
-        <div className="controls actions">
-          <button type="button" onClick={() => handleToggleAll(true)}>
-            Tout sélectionner
-          </button>
-          <button type="button" onClick={() => handleToggleAll(false)}>
-            Tout désélectionner
-          </button>
-          <input
-            id="newCriterion"
-            placeholder="Ajouter un critère…"
-            value={newCriterion}
-            onChange={(event) => setNewCriterion(event.target.value)}
-          />
-          <button type="button" onClick={handleAddCriterion}>
-            Ajouter
-          </button>
-        </div>
-
+      <main className="app-main">
         <div className="competences-grid">
           {bucketOrder.map((bucket) => {
             const itemsInBucket = items.filter((item) => item.bucket === bucket);
@@ -1137,39 +1143,6 @@ ${notesFormateur}`,
                 )}
               </div>
 
-              <div className="action-buttons-group">
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={handleGenerateObservation}
-                >
-                  📝 Générer le Bilan
-                </button>
-                <button
-                  type="button"
-                  className="btn-primary"
-                  onClick={generateAISummaryOpenAI}
-                  disabled={isAiLoading}
-                >
-                  ✨ Résumer avec l'IA
-                </button>
-                {anySelected && (
-                  <button
-                    type="button"
-                    className="btn-success"
-                    onClick={downloadPDF}
-                  >
-                    📄 Télécharger le PDF
-                  </button>
-                )}
-              </div>
-
-              {isAiLoading && (
-                <div className="ai-status-loader">
-                  <span className="spinner" />
-                  <span>Génération du résumé en cours…</span>
-                </div>
-              )}
             </div>
 
             {/* Colonne droite : Aperçu / Résultat en direct */}
@@ -1185,7 +1158,8 @@ ${notesFormateur}`,
             </div>
           </div>
         </div>
-      </div>
+      </main>
+
       <div className="toast-container">
         {toasts.map((toast) => (
           <div key={toast.id} className={`toast toast-${toast.type}`}>
