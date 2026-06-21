@@ -392,6 +392,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow: hidden;
 }
 
 .competence-card h4 {
@@ -476,7 +477,7 @@
   background: var(--color-indigo-50);
   border-color: var(--color-indigo-500);
   border-style: dashed;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .competence-item .competence-label {
@@ -710,8 +711,7 @@
 /* Restructured summary and evaluation output section */
 .evaluation-summary-section {
   margin-top: 40px;
-  border-top: 1px dashed var(--border-slate-200);
-  padding-top: 32px;
+  padding-top: 0;
   text-align: left;
 }
 

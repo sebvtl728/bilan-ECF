@@ -696,7 +696,10 @@ ${notesFormateur}`,
 
   const downloadPDF = useCallback(async () => {
     const textRaw = observation.trim();
-    if (!textRaw) return;
+    if (!textRaw) {
+      showStatus("Génère d'abord un bilan avant d'exporter le PDF.", "error");
+      return;
+    }
 
     try {
       showStatus("Préparation du PDF…", "info", true);
@@ -1047,6 +1050,7 @@ ${notesFormateur}`,
                       onDragEnd={handleDragEnd}
                     >
                       <input
+                        id={`check-${item.id}`}
                         type="checkbox"
                         className="competence-checkbox sel"
                         checked={item.checked}
@@ -1054,7 +1058,7 @@ ${notesFormateur}`,
                           updateItem(item.id, { checked: event.target.checked })
                         }
                       />
-                      <label className="competence-label">
+                      <label className="competence-label" htmlFor={`check-${item.id}`}>
                         <div>{item.label}</div>
                       </label>
                       <div
