@@ -979,6 +979,43 @@ ${notesFormateur}`,
       </header>
 
       <main className="app-main">
+        <div className="criteria-toolbar">
+          <div className="criteria-toolbar-left">
+            <button
+              type="button"
+              className="btn-text"
+              onClick={() => handleToggleAll(true)}
+            >
+              Tout sélectionner
+            </button>
+            <span className="toolbar-sep">·</span>
+            <button
+              type="button"
+              className="btn-text"
+              onClick={() => handleToggleAll(false)}
+            >
+              Tout désélectionner
+            </button>
+          </div>
+          <div className="criteria-toolbar-right">
+            <input
+              className="toolbar-add-input"
+              placeholder="Ajouter un critère…"
+              value={newCriterion}
+              onChange={(event) => setNewCriterion(event.target.value)}
+              onKeyDown={(event) => event.key === "Enter" && handleAddCriterion()}
+            />
+            <button
+              type="button"
+              className="btn-toolbar-add"
+              onClick={handleAddCriterion}
+              title="Ajouter"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
         <div className="competences-grid">
           {bucketOrder.map((bucket) => {
             const itemsInBucket = items.filter((item) => item.bucket === bucket);
