@@ -1062,7 +1062,6 @@ ${notesFormateur}`,
                         role="radiogroup"
                         aria-label="Niveau"
                       >
-                        <span className="level-title">Niveau :</span>
                         {LEVELS.map((level) => (
                           <span className="level-pill" key={level.key}>
                             <input
