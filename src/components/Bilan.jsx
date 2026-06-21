@@ -1097,9 +1097,11 @@ ${notesFormateur}`,
           })}
         </div>
 
-        <div className="evaluation-summary-section">
-          <h3>Synthèse & Observations</h3>
+        <div className="section-divider">
+          <span>Synthèse &amp; Export</span>
+        </div>
 
+        <div className="evaluation-summary-section">
           <div className="summary-grid">
             {/* Colonne gauche : Saisie et Actions */}
             <div className="summary-inputs-panel">
