@@ -743,7 +743,7 @@ Adopte un registre adapté à un document officiel. Sois synthétique et précis
       }
 
       insertAISummaryIntoObservation(
-        `## RÉSUMÉ IA (CDUI)\n----------------------------\n${content.trim()}`
+        `## RESUME FORMATEUR\n----------------------------\n${content.trim()}`
       );
       showStatus(`Résumé Mistral inséré (modèle : ${usedModel}).`, "success");
     } catch (error) {
